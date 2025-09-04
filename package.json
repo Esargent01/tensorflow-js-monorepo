@@ -1,0 +1,36 @@
+{
+  "name": "tensorflow-js-monorepo",
+  "version": "1.0.0",
+  "description": "TensorFlow.js Multi-Modal AI Applications - Object Detection & Audio Classification",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm run install:packages",
+    "install:packages": "npm install --workspaces",
+    "dev:object-detection": "npm run dev --workspace=@tensorflow-js/object-detection",
+    "dev:audio-classification": "npm run dev --workspace=@tensorflow-js/audio-classification",
+    "dev:all": "concurrently \"npm run dev:object-detection\" \"npm run dev:audio-classification\"",
+    "build:all": "npm run build --workspaces",
+    "clean": "rm -rf node_modules packages/*/node_modules",
+    "start:object-detection": "npm start --workspace=@tensorflow-js/object-detection",
+    "start:audio-classification": "npm start --workspace=@tensorflow-js/audio-classification"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "http-server": "^14.1.1"
+  },
+  "keywords": [
+    "tensorflow",
+    "machine-learning",
+    "javascript",
+    "object-detection",
+    "audio-classification",
+    "monorepo",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

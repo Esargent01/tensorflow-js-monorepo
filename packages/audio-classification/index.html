@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>TensorFlow.js Audio Classification - Speech Commands</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎵 TensorFlow.js Audio Classification</h1>
+        <p class="subtitle">Real-time voice command recognition using Speech Commands model</p>
+
+        <div class="info-section">
+            <p>Speak voice commands into your microphone. The model can recognize 20+ different commands including
+                "yes", "no", "up", "down", "left", "right", "go", "stop", and more.</p>
+        </div>
+
+        <section id="demos" class="invisible">
+            <div class="demo-section">
+                <h2>🎤 Live Voice Recognition</h2>
+                <p>Click "Enable Microphone" below and accept microphone access when prompted. Speak clearly and watch
+                    the real-time recognition results.</p>
+
+                <div id="audioView" class="audioView">
+                    <div class="microphone-controls">
+                        <button id="microphoneButton">Enable Microphone</button>
+                        <button id="disableMicrophoneButton" class="disable-btn" style="display: none;">Disable
+                            Microphone</button>
+                    </div>
+
+                    <div class="voice-commands-section">
+                        <h3>Voice Command Buttons</h3>
+                        <p>These buttons will log to console when their corresponding voice commands are spoken:</p>
+                        <div class="command-buttons">
+                            <button id="upButton" class="command-btn up-btn">UP</button>
+                            <button id="downButton" class="command-btn down-btn">DOWN</button>
+                            <button id="leftButton" class="command-btn left-btn">LEFT</button>
+                            <button id="rightButton" class="command-btn right-btn">RIGHT</button>
+                        </div>
+                    </div>
+
+                    <div id="audioVisualizer" class="audioVisualizer">
+                        <canvas id="audioCanvas" width="400" height="100"></canvas>
+                        <div class="visualizer-label">Audio Spectrum</div>
+                    </div>
+
+                    <div id="audioResults" class="audioResults">
+                        <div id="currentPrediction" class="prediction">
+                            Click "Enable Microphone" to start voice recognition
+                        </div>
+
+                        <div class="stats">
+                            <div id="commandCount" class="stat">Commands recognized: 0</div>
+                            <div id="confidence" class="stat">Confidence: 0%</div>
+                        </div>
+
+                        <div id="predictionHistory" class="history">
+                            <h3>Recent Commands</h3>
+                            <div id="historyList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading Speech Commands model...</p>
+        </div>
+    </div>
+
+    <!-- Import TensorFlow.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs/dist/tf.min.js" type="text/javascript"></script>
+    <!-- Load the speech commands model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands"></script>
+    <!-- Import the page's JavaScript -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>
