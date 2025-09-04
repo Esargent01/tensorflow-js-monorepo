@@ -1,0 +1,29 @@
+{
+  "name": "@tensorflow-js/object-detection",
+  "version": "1.0.0",
+  "description": "Real-time object detection using TensorFlow.js COCO-SSD model",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 3001 -o",
+    "dev": "http-server -p 3001 -o -c-1",
+    "build": "echo 'No build step required for static HTML app'",
+    "test": "echo 'No tests specified'"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "@tensorflow-models/coco-ssd": "^2.2.2"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "keywords": [
+    "tensorflow",
+    "object-detection",
+    "coco-ssd",
+    "computer-vision",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
